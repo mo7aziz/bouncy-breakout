@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b2nuhe6kcn3uo"]
+
+[ext_resource type="Script" uid="uid://ct00lo17d30g6" path="res://scenes/bricks/brick.gd" id="1_7oinx"]
+[ext_resource type="Texture2D" uid="uid://dhys2hf8p8p0b" path="res://assets/textures/brick.png" id="1_jwfv0"]
+[ext_resource type="Texture2D" uid="uid://bdd2rpdr1vawu" path="res://assets/textures/brick-flash.png" id="3_ou3qe"]
+[ext_resource type="AudioStream" uid="uid://ksgh5a2plt64" path="res://assets/sounds/break.wav" id="4_i3s86"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xp7u1"]
+size = Vector2(16, 6)
+
+[node name="Brick" type="StaticBody2D" unique_id=1135162325]
+script = ExtResource("1_7oinx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=977092528]
+texture = ExtResource("1_jwfv0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1099483458]
+shape = SubResource("RectangleShape2D_xp7u1")
+
+[node name="ExplotionArea" type="Area2D" parent="." unique_id=784810423]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplotionArea" unique_id=721570690]
+
+[node name="FlashSprite" type="Sprite2D" parent="." unique_id=32276169]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3_ou3qe")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1547905915]
+stream = ExtResource("4_i3s86")

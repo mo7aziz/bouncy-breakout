@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cfkxkmbjrka84"]
+
+[ext_resource type="PackedScene" uid="uid://b2nuhe6kcn3uo" path="res://scenes/bricks/brick.tscn" id="1_l725b"]
+[ext_resource type="Texture2D" uid="uid://xj63oghdugnw" path="res://assets/textures/brick-bomb.png" id="2_v4v6b"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7oinx"]
+
+[node name="BombBrick" unique_id=1135162325 instance=ExtResource("1_l725b")]
+points = 20
+
+[node name="Sprite2D" parent="." index="0" unique_id=977092528]
+texture = ExtResource("2_v4v6b")
+
+[node name="CollisionShape2D" parent="ExplotionArea" parent_id_path=PackedInt32Array(784810423) index="0" unique_id=721570690]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_7oinx")
+debug_color = Color(0.654902, 0.5176471, 1, 0.41960785)

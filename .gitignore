@@ -1,0 +1,10 @@
+# Godot generated files
+.godot/
+
+# Godot export configuration
+export.cfg
+export_presets.cfg
+
+# Temporary files
+*.tmp
+*.log

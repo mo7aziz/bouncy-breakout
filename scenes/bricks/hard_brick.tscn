@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bierbeo76etd6"]
+
+[ext_resource type="PackedScene" uid="uid://b2nuhe6kcn3uo" path="res://scenes/bricks/brick.tscn" id="1_5w6f6"]
+[ext_resource type="Texture2D" uid="uid://ptmenf0qpjpy" path="res://assets/textures/brick-hard.png" id="2_qulhr"]
+
+[node name="HardBrick" unique_id=1135162325 instance=ExtResource("1_5w6f6")]
+points = 30
+
+[node name="Sprite2D" parent="." index="0" unique_id=977092528]
+texture = ExtResource("2_qulhr")
+vframes = 2

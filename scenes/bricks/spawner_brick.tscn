@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d1xm6svq5m4s4"]
+
+[ext_resource type="PackedScene" uid="uid://b2nuhe6kcn3uo" path="res://scenes/bricks/brick.tscn" id="1_abbgo"]
+[ext_resource type="Texture2D" uid="uid://8bgpvuky3kg7" path="res://assets/textures/brick-balls.png" id="2_fgg4s"]
+
+[node name="SpawnerBrick" unique_id=1135162325 instance=ExtResource("1_abbgo")]
+balls_spawned = 2
+points = 50
+
+[node name="Sprite2D" parent="." index="0" unique_id=977092528]
+texture = ExtResource("2_fgg4s")

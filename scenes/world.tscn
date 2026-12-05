@@ -1,0 +1,283 @@
+[gd_scene format=3 uid="uid://dpaymj25ld4yn"]
+
+[ext_resource type="Script" uid="uid://ca4rk7kbiqf0w" path="res://scenes/world.gd" id="1_71j4m"]
+[ext_resource type="Texture2D" uid="uid://dj3emr23t1u4o" path="res://assets/textures/background.png" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://dyajfspvq2bfx" path="res://scenes/paddle/paddle.tscn" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://gx2b3nymuhf8" path="res://scenes/level/level.tscn" id="4_k0juu"]
+[ext_resource type="AudioStream" uid="uid://c3il7l6kybtuj" path="res://assets/music/stage-02.mp3" id="6_i7141"]
+[ext_resource type="FontFile" uid="uid://31p25p7k7wtm" path="res://assets/fonts/boldpixels.ttf" id="6_qfnet"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xp7u1"]
+size = Vector2(21, 202.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q36f7"]
+size = Vector2(256, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e31e5"]
+size = Vector2(263, 20)
+
+[sub_resource type="Animation" id="Animation_i7141"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(40, -77.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../WinLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(40, -77.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../GameOver:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(27, -77.5)]
+}
+
+[sub_resource type="Animation" id="Animation_71j4m"]
+resource_name = "gamever"
+length = 0.5
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../GameOver:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(27, -77.5), Vector2(27, 14.5)]
+}
+
+[sub_resource type="Animation" id="Animation_4mrxx"]
+resource_name = "lose"
+length = 1.5
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(40, -77.5), Vector2(40, 50), Vector2(40, 50), Vector2(40, 175)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"create_new_ball"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_qfnet"]
+resource_name = "win"
+length = 1.5
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../WinLabel:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(40, -77.5), Vector2(40, 46.5), Vector2(40, 46.5), Vector2(40, 159.5)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"load_next_level"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7r4gi"]
+_data = {
+&"RESET": SubResource("Animation_i7141"),
+&"gamever": SubResource("Animation_71j4m"),
+&"lose": SubResource("Animation_4mrxx"),
+&"win": SubResource("Animation_qfnet")
+}
+
+[node name="World" type="Node2D" unique_id=1815275866]
+script = ExtResource("1_71j4m")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=706336452]
+texture = ExtResource("1_nnsk1")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=942657197]
+offset_left = 1.0
+offset_right = 199.0
+offset_bottom = 143.0
+theme_override_colors/font_color = Color(0.4351923, 0.43519226, 0.43519226, 0.5137255)
+theme_override_fonts/font = ExtResource("6_qfnet")
+theme_override_font_sizes/font_size = 50
+text = "000000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Paddle" parent="." unique_id=672944827 instance=ExtResource("2_rwgxs")]
+position = Vector2(100, 146)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1102754230]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=1585599891]
+position = Vector2(209.5, 73.375)
+shape = SubResource("RectangleShape2D_xp7u1")
+metadata/_edit_lock_ = true
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=2044141928]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=358359857]
+position = Vector2(-9.5, 72.5)
+shape = SubResource("RectangleShape2D_xp7u1")
+metadata/_edit_lock_ = true
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=1850556909]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=997378803]
+position = Vector2(101, -10)
+shape = SubResource("RectangleShape2D_q36f7")
+metadata/_edit_lock_ = true
+
+[node name="Level" parent="." unique_id=271691495 instance=ExtResource("4_k0juu")]
+
+[node name="BallOutDetectionArea" type="Area2D" parent="." unique_id=933270307]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BallOutDetectionArea" unique_id=1670608554]
+position = Vector2(98.5, 185)
+shape = SubResource("RectangleShape2D_e31e5")
+debug_color = Color(0.8905115, 0, 0.416826, 0.41960785)
+
+[node name="LoseLabel" type="Label" parent="." unique_id=1801528232]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 40.0
+offset_top = -77.5
+offset_right = 164.0
+offset_bottom = -20.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.3137255, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("6_qfnet")
+theme_override_font_sizes/font_size = 30
+text = "YOU CAN 
+DO THIS"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GameOver" type="Label" parent="." unique_id=169088833]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 27.0
+offset_top = -77.5
+offset_right = 177.0
+offset_bottom = -20.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.41767296, 0.7749495, 0.83895695, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("6_qfnet")
+theme_override_font_sizes/font_size = 30
+text = "Final Score"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="WinLabel" type="Label" parent="." unique_id=366534170]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 40.0
+offset_top = -77.5
+offset_right = 164.0
+offset_bottom = -20.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8647712, 0.7613046, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("6_qfnet")
+theme_override_font_sizes/font_size = 30
+text = "AWSOME"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1343936188]
+root_node = NodePath("../LoseLabel")
+libraries/ = SubResource("AnimationLibrary_7r4gi")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1226610418]
+stream = ExtResource("6_i7141")
+volume_db = 20.0
+autoplay = true
+
+[connection signal="cleared" from="Level" to="." method="_on_level_cleared"]
+[connection signal="points_scored" from="Level" to="." method="_on_level_points_scored"]
+[connection signal="spawn_requested" from="Level" to="." method="_on_level_spawn_requested"]
+[connection signal="body_entered" from="BallOutDetectionArea" to="." method="_on_ball_out_detection_area_body_entered"]
